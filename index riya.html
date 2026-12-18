@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kharcha – Expense Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>Kharcha</h1><div class="hr"><span id="auth"></span><button class="theme" id="theme" type="button">Dark mode</button></div></header>
+
+<section class="balance" aria-label="Summary">
+<p>Balance</p>
+<div class="big" id="bal">₹0</div>
+<div class="sums"><span>Income <b class="in" id="inc">₹0</b></span><span>Spent <b class="out" id="exp">₹0</b></span></div>
+</section>
+
+<section class="panel budget" aria-label="Monthly budget">
+<h2>Monthly budget</h2>
+<div class="brow"><input id="budget" type="number" min="0" inputmode="numeric" placeholder="Set limit (₹)" aria-label="Monthly budget in rupees"><button class="sm" id="setb" type="button">Save</button></div>
+<div class="track"><i id="bfill"></i></div>
+<p class="bmsg" id="bmsg" role="status"></p>
+</section>
+
+<div class="grid">
+<section class="panel" aria-label="Add transaction">
+<h2 id="ftitle">Add transaction</h2>
+<div class="seg" role="radiogroup" aria-label="Type">
+<label><input type="radio" name="type" value="out" checked><span>Expense</span></label>
+<label><input type="radio" name="type" value="in"><span>Income</span></label>
+</div>
+<label for="amt">Amount (₹)</label>
+<input id="amt" type="number" min="1" step="1" inputmode="numeric" placeholder="250">
+<label for="cat">Category</label>
+<select id="cat"></select>
+<label for="date">Date</label>
+<input id="date" type="date">
+<label for="note">Note (optional)</label>
+<input id="note" type="text" maxlength="60" placeholder="Canteen lunch">
+<p class="err" id="err" role="alert"></p>
+<button class="add" id="add" type="button">Add transaction</button>
+<button class="add ghost" id="cancel" type="button" hidden>Cancel edit</button>
+</section>
+
+<div style="display:grid;gap:16px">
+<section class="panel" aria-label="Charts">
+<h2>Spending by category</h2>
+<div class="chart"><div class="pie" id="pie" role="img" aria-label="Pie chart of spending by category"></div><div class="legend" id="legend"></div></div>
+<h2 style="margin-top:20px">Last 6 months</h2>
+<div class="months" id="months"></div>
+</section>
+<section class="panel" aria-label="Transactions">
+<h2>Transactions</h2>
+<div class="tools">
+<input id="q" type="search" placeholder="Search note or category" aria-label="Search">
+<label>From<input id="from" type="date"></label>
+<label>To<input id="to" type="date"></label>
+</div>
+<div class="filters" id="filters">
+<button type="button" data-f="all" aria-pressed="true">All</button>
+<button type="button" data-f="out" aria-pressed="false">Expenses</button>
+<button type="button" data-f="in" aria-pressed="false">Income</button>
+<button type="button" id="csv" style="margin-left:auto">Download CSV</button>
+</div>
+<ul id="list"></ul>
+</section>
+</div>
+</div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
